@@ -13,7 +13,7 @@ struct RootView: View {
                     case .host: HostFlowView()
                     case .hostReturn(let code): HostReturnView(code: code)
                     case .guestCode: GuestCodeView()
-                    case .guest(let session): GuestView(session: session)
+                    case .guest(let session): GuestView(session: session).id(session.code)
                     case .profile: ProfileView()
                     case .notFound(let code): NotFoundView(code: code)
                     }
@@ -22,6 +22,7 @@ struct RootView: View {
                 .padding(.vertical, 16)
             }
             .scrollDismissesKeyboard(.interactively)
+            .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 0).background(Theme.ink) }
             if model.joining { ProgressView().tint(Theme.lime).accessibilityIdentifier("joining") }
         }
         .preferredColorScheme(.dark)
@@ -36,7 +37,8 @@ struct LandingView: View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 28) {
             HStack {
-                Image("Logo").resizable().scaledToFit().frame(height: 44).accessibilityLabel("KakiSplit")
+                Image("Logo").resizable().scaledToFit().frame(height: 36).padding(4)
+                    .background(Theme.paper, in: RoundedRectangle(cornerRadius: 6)).accessibilityLabel("KakiSplit")
                 Spacer()
                 if let user = model.user {
                     Button { model.screen = .profile } label: {
