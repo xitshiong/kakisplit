@@ -27,7 +27,11 @@ struct HostFlowView: View {
             switch step {
             case 0: receiptStep
             case 1: detailsStep
-            case 2: ReceiptItemEditor(items: $items, currency: model.currency, onNext: { step = 3 })
+            case 2:
+                ForEach(warnings, id: \.receiptId) {
+                    Text($0.message).font(Theme.body(13)).foregroundStyle(Theme.orange).accessibilityIdentifier("scanWarning")
+                }
+                ReceiptItemEditor(items: $items, currency: model.currency, onNext: { step = 3 })
             case 3: qrStep
             default:
                 TableOverviewView(code: code, tableName: tableName.isEmpty ? "My Table" : tableName, tableDate: tableDate, items: items)
