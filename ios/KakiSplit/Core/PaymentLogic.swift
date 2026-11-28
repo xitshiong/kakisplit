@@ -57,6 +57,13 @@ enum PaymentLogic {
         return grouped
     }
 
+    /// Guest-typed text must paste as text, not as a spreadsheet formula.
+    static func spreadsheetText(_ value: String) -> String {
+        let clean = value.replacingOccurrences(of: "\t", with: " ").replacingOccurrences(of: "\n", with: " ")
+        guard let first = clean.first, "=+-@".contains(first) else { return clean }
+        return "'" + clean
+    }
+
     static func excelRows(items: [BillItem], paid: PaidMap) -> String {
         var rows = ["Item\tPrice\tTax\tTotal\tPaid By"]
         var subtotal = 0.0
@@ -64,7 +71,7 @@ enum PaymentLogic {
             let original = item.rawPrice ?? Double(item.price) ?? 0
             let total = Double(item.price) ?? 0
             subtotal += total
-            rows.append("\(item.name)\t\(formatAmount(original))\t\(formatAmount(item.itemTax ?? 0))\t\(formatAmount(total))\t\((paid[item.id]?.payers ?? []).joined(separator: ", "))")
+            rows.append("\(spreadsheetText(item.name))\t\(formatAmount(original))\t\(formatAmount(item.itemTax ?? 0))\t\(formatAmount(total))\t\(spreadsheetText((paid[item.id]?.payers ?? []).joined(separator: ", ")))")
         }
         rows.append("\t\t\t\t")
         rows.append("Total\t\t\t\(formatAmount(subtotal))\t")
