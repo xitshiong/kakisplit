@@ -101,6 +101,19 @@ final class SplitMoneyTests: XCTestCase {
         XCTAssertTrue(encoded.contains(#""id":3"#))
     }
 
+    func testSpreadsheetTextCannotBecomeFormula() {
+        XCTAssertEqual(PaymentLogic.spreadsheetText("=HYPERLINK(\"x\")"), "'=HYPERLINK(\"x\")")
+        XCTAssertEqual(PaymentLogic.spreadsheetText("@Ali\tBee"), "'@Ali Bee")
+        XCTAssertEqual(PaymentLogic.spreadsheetText("Teh Tarik"), "Teh Tarik")
+        let rows = PaymentLogic.excelRows(items: [BillItem(id: "1", name: "+Tea", price: "3")], paid: ["1": PaidEntry(payers: ["-Ali"], total: 1)])
+        XCTAssertTrue(rows.contains("'+Tea\t3.00\t0.00\t3.00\t'-Ali"))
+    }
+
+    func testLocalDateIsGregorian() {
+        let date = DateComponents(calendar: Calendar(identifier: .gregorian), timeZone: .current, year: 2026, month: 11, day: 28, hour: 12).date!
+        XCTAssertEqual(TableDates.localDate(date), "2026-11-28")
+    }
+
     func testTableLinks() {
         XCTAssertEqual(AppModel.tableCode(from: URL(string: "https://kakisplit.vercel.app/app/?table=4821")!), "4821")
         XCTAssertEqual(AppModel.tableCode(from: URL(string: "kakisplit://table/1234")!), "1234")
