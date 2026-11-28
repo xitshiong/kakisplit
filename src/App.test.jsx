@@ -258,6 +258,27 @@ describe('home and sign-in', () => {
     script.remove();
   });
 
+  it('resumes hosting after leaving a guest link and signing in with Google', async () => {
+    const identity = mockGoogleIdentity();
+    vi.stubGlobal('google', { accounts: { id: identity } });
+    const { user } = await joinViaLink();
+    await user.click(within(screen.getByRole('navigation', { name: 'App' })).getByRole('button', { name: /Home/ }));
+    expect(window.location.search).toBe('');
+    await user.click(button(/Host a Table/));
+    await screen.findByRole('button', { name: 'Sign in with Google' });
+
+    const [{ callback }] = identity.initialize.mock.calls[0];
+    const onAuthStateChange = auth.onAuthStateChange.mock.calls[0][0];
+    auth.signInWithIdToken.mockImplementation(async () => {
+      onAuthStateChange('SIGNED_IN', { user: testUser });
+      return { error: null };
+    });
+    await act(async () => callback({ credential: 'test-google-id-token' }));
+
+    expect(await screen.findByRole('button', { name: /Enter Items Manually/ })).toBeVisible();
+    expect(localStorage.getItem(LOGIN_INTENT_KEY)).toBeNull();
+  });
+
   it('ignores a Google credential arriving after the sign-in dialog closes', async () => {
     const identity = mockGoogleIdentity();
     vi.stubGlobal('google', { accounts: { id: identity } });

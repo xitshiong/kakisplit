@@ -3184,7 +3184,7 @@ export default function KakiSplit() {
           if (session?.user) {
             fetchProfile(session.user);
             if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
-              if (!tableCode) restorePostLoginMode();
+              if (!new URLSearchParams(window.location.search).get("table")) restorePostLoginMode();
             }
           } else {
             setProfile(null);
