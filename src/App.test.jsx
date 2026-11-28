@@ -1,3 +1,4 @@
+import { createHash, webcrypto } from 'node:crypto';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,6 +11,7 @@ import { dinner, mockTableBackend, testProfile, testUser } from './test/tableBac
 const auth = vi.hoisted(() => ({
   getSession: vi.fn(),
   onAuthStateChange: vi.fn(),
+  signInWithIdToken: vi.fn(),
   signInWithOAuth: vi.fn(),
   signOut: vi.fn(),
   unsubscribe: vi.fn(),
@@ -26,6 +28,7 @@ vi.mock('@supabase/supabase-js', async importOriginal => {
       Object.assign(client.auth, {
         getSession: auth.getSession,
         onAuthStateChange: auth.onAuthStateChange,
+        signInWithIdToken: auth.signInWithIdToken,
         signInWithOAuth: auth.signInWithOAuth,
         signOut: auth.signOut,
       });
@@ -55,6 +58,7 @@ beforeAll(() => {
 });
 
 beforeEach(() => {
+  vi.stubEnv('VITE_GOOGLE_CLIENT_ID', '');
   Object.values(auth).forEach(mock => mock.mockReset());
   vi.mocked(scanReceipt).mockReset();
   auth.getSession.mockResolvedValue({ data: { session: null }, error: null });
@@ -63,7 +67,23 @@ beforeEach(() => {
   auth.signOut.mockResolvedValue({ error: null });
 });
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.useRealTimers();
+});
+
+function mockGoogleIdentity() {
+  vi.stubEnv('VITE_GOOGLE_CLIENT_ID', 'kakisplit-test.apps.googleusercontent.com');
+  vi.stubGlobal('crypto', webcrypto);
+  return {
+    initialize: vi.fn(),
+    renderButton: vi.fn(target => {
+      const button = document.createElement('button');
+      button.textContent = 'Sign in with Google';
+      target.append(button);
+    }),
+  };
+}
 
 function mockImageDecoding(dataUrl = 'data:image/jpeg;base64,dGVzdA==') {
   const revoke = vi.fn();
@@ -193,6 +213,62 @@ describe('home and sign-in', () => {
     expect(JSON.parse(localStorage.getItem(LOGIN_INTENT_KEY))).toMatchObject({
       mode: 'host-return', code: '1234',
     });
+  });
+
+  it('loads the Google button and exchanges its credential before resuming the intended table', async () => {
+    const identity = mockGoogleIdentity();
+    saveLocally(dinner());
+    const { user, requests } = renderApp({ tables: [dinner()] });
+    await user.click(await screen.findByRole('button', { name: 'Open Night market, table 1234' }));
+    const dialog = screen.getByRole('dialog', { name: 'Host sign-in' });
+    const findScript = () => document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    const failedScript = findScript();
+    fireEvent.error(failedScript);
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Google sign-in couldn’t load');
+    expect(failedScript).not.toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Retry Google sign-in' }));
+    const script = findScript();
+    vi.stubGlobal('google', { accounts: { id: identity } });
+    fireEvent.load(script);
+    expect(await within(dialog).findByRole('button', { name: 'Sign in with Google' })).toBeVisible();
+
+    const [{ client_id, nonce: hashedNonce, callback }] = identity.initialize.mock.calls[0];
+    expect(client_id).toBe('kakisplit-test.apps.googleusercontent.com');
+    const onAuthStateChange = auth.onAuthStateChange.mock.calls[0][0];
+    auth.signInWithIdToken.mockImplementation(async () => {
+      expect(JSON.parse(localStorage.getItem(LOGIN_INTENT_KEY))).toMatchObject({ mode: 'host-return', code: '1234' });
+      onAuthStateChange('SIGNED_IN', { user: testUser });
+      return { error: null };
+    });
+    await act(async () => {
+      callback({ credential: 'test-google-id-token' });
+      callback({ credential: 'test-google-id-token' });
+    });
+
+    expect(auth.signInWithIdToken).toHaveBeenCalledExactlyOnceWith({
+      provider: 'google', token: 'test-google-id-token', nonce: expect.stringMatching(/^[a-f0-9]{64}$/),
+    });
+    const [{ nonce }] = auth.signInWithIdToken.mock.calls[0];
+    expect(hashedNonce).toBe(createHash('sha256').update(nonce).digest('hex'));
+    expect(auth.signInWithOAuth).not.toHaveBeenCalled();
+    expect(await screen.findByRole('heading', { name: 'Night market' })).toBeVisible();
+    expect(requests.filter(request => request.resource === 'sessions').map(request => request.code)).toEqual(['1234']);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(localStorage.getItem(LOGIN_INTENT_KEY)).toBeNull();
+    script.remove();
+  });
+
+  it('ignores a Google credential arriving after the sign-in dialog closes', async () => {
+    const identity = mockGoogleIdentity();
+    vi.stubGlobal('google', { accounts: { id: identity } });
+    const { user } = renderApp();
+    await user.click(await screen.findByRole('button', { name: 'Host Login' }));
+    await screen.findByRole('button', { name: 'Sign in with Google' });
+    const [{ callback }] = identity.initialize.mock.calls[0];
+    await user.click(button('Cancel'));
+    callback({ credential: 'late-google-id-token' });
+    expect(auth.signInWithIdToken).not.toHaveBeenCalled();
+    expect(localStorage.getItem(LOGIN_INTENT_KEY)).toBeNull();
   });
 
   it('resumes a host workflow after login and consumes the stored intent', async () => {

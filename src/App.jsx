@@ -1,10 +1,11 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { Analytics } from "@vercel/analytics/react"
 import { scanReceipt, scanReceiptBatch } from "./lib/receiptOcr.js";
 import { LOGIN_INTENT_KEY, readLoginIntent, hasAuthError } from "./lib/authFlow.mjs";
 import ReceiptItemEditor from "./components/ReceiptItemEditor.jsx";
 import TableOverview from "./components/TableOverview.jsx";
+import GoogleSignInButton from "./components/GoogleSignInButton.jsx";
 import { reviewReceiptItems } from "./lib/receiptReview.mjs";
 import { allocateBillItems, canConfirmSelection, guestShareCents, isPayableItem } from "./lib/splitMoney.mjs";
 import { savedTables, localDate, formatTableDate, paymentStatus } from "./lib/tableUi.mjs";
@@ -2894,6 +2895,7 @@ function HostReturn({ onHome, currency, user, profile }) {
 // ── AUTH MODAL ────────────────────────────────────────────────
 function AuthModal({ onClose, onLogin }) {
   const dialogRef = useRef(null);
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim();
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog.showModal();
@@ -2910,9 +2912,13 @@ function AuthModal({ onClose, onLogin }) {
         </div>
 
         <div style={{ padding: "24px", display: "flex", flexDirection: "column", gap: "12px" }}>
-          <button className="btn btn-ink" onClick={() => onLogin('google')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
-            <span style={{ fontSize: '1.2rem', fontWeight: 900 }}>G</span> Sign in with Google
-          </button>
+          {googleClientId ? (
+            <GoogleSignInButton clientId={googleClientId} onCredential={onLogin} />
+          ) : (
+            <button className="btn btn-ink" onClick={() => onLogin()} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+              <span style={{ fontSize: '1.2rem', fontWeight: 900 }}>G</span> Sign in with Google
+            </button>
+          )}
         </div>
 
         <button className="qr-modal-close" onClick={() => dialogRef.current.close()}>Cancel</button>
@@ -3095,6 +3101,9 @@ export default function KakiSplit() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [authError, setAuthError] = useState(callbackFailed ? "Google sign-in didn't finish. Please try again." : "");
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [authIntentMode, setAuthIntentMode] = useState("host");
+  const [authIntentCode, setAuthIntentCode] = useState(null);
 
   const fetchProfile = async (currentUser) => {
     if (!currentUser) return;
@@ -3214,28 +3223,31 @@ export default function KakiSplit() {
     };
   }, []);
 
-  const handleLogin = async (provider, intendedMode = "host", intendedCode) => {
+  const handleLogin = useCallback(async ({ token, nonce } = {}) => {
     setAuthError("");
     try {
       try {
-        localStorage.setItem(LOGIN_INTENT_KEY, JSON.stringify({ mode: intendedMode, code: intendedCode, ts: Date.now() }));
+        localStorage.setItem(LOGIN_INTENT_KEY, JSON.stringify({
+          mode: authIntentMode, code: authIntentMode === "host-return" ? authIntentCode : undefined, ts: Date.now(),
+        }));
       } catch {
         setAuthError("Please allow browser storage so we can return you here after Google sign-in.");
         setShowAuthModal(false);
         return;
       }
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: provider,
-        options: {
-          redirectTo: new URL("/app/", window.location.origin).href
-        }
-      });
+      const { error } = token
+        ? await supabase.auth.signInWithIdToken({ provider: "google", token, nonce })
+        : await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: new URL("/app/", window.location.origin).href },
+        });
       if (error) throw error;
-    } catch (e) {
-      setAuthError("Google sign-in couldn't start. Please try again.");
+      if (token) setShowAuthModal(false);
+    } catch {
+      setAuthError(token ? "Google sign-in didn't finish. Please try again." : "Google sign-in couldn't start. Please try again.");
       setShowAuthModal(false);
     }
-  };
+  }, [authIntentMode, authIntentCode]);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -3250,9 +3262,6 @@ export default function KakiSplit() {
   });
 
   const [showQROnboarding, setShowQROnboarding] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [authIntentMode, setAuthIntentMode] = useState("host");
-  const [authIntentCode, setAuthIntentCode] = useState(null);
 
   useEffect(() => {
     if (user && profile && !profile.qr_url && !localStorage.getItem("ks_qr_skipped")) {
@@ -3309,7 +3318,7 @@ export default function KakiSplit() {
           {showAuthModal && (
             <AuthModal
               onClose={() => setShowAuthModal(false)}
-              onLogin={provider => handleLogin(provider, authIntentMode, authIntentCode)}
+              onLogin={handleLogin}
             />
           )}
 

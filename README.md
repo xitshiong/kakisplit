@@ -20,6 +20,15 @@ Split bills lah, no drama.
    npm run dev
    ```
 
+## Google sign-in
+
+Configure Google Identity Services to start sign-in from KakiSplit instead of the Supabase redirect:
+
+1. In Google Auth Platform → **Branding**, set the app name to **KakiSplit**. In **Clients**, use or create a **Web application** OAuth client.
+2. On that client, add each origin serving KakiSplit to **Authorized JavaScript origins**, such as `https://kakisplit.vercel.app` and `http://localhost:3000` for local development. Use origins only, without `/app/` or other paths.
+3. In the Supabase dashboard → **Authentication** → **Sign In / Providers** → **Google**, enable the provider and include the web OAuth client ID in **Client IDs**. If using the same client for the existing redirect flow, keep it first in the comma-separated list and keep its client secret in Supabase (never in Vite).
+4. Set `VITE_GOOGLE_CLIENT_ID` to the web OAuth client ID in your local `.env` and in Vercel → **Settings** → **Environment Variables**, then restart Vite locally and redeploy on Vercel. If this variable is unset, sign-in uses the existing Supabase OAuth redirect.
+
 ## Tests
 
 Use Node.js 22.13+ (on the 22.x LTS line). Run `npm ci` and then `npm test` for the full suite.
