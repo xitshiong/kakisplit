@@ -309,15 +309,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					6E1E8928DB2CE0FA3A8E3AFF = {
-						DevelopmentTeam = "";
-					};
 					8A772BCB8633C4D9DF0DC76E = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					C5928AED92357F4DE83DB026 = {
-						DevelopmentTeam = "";
 						TestTargetID = 8A772BCB8633C4D9DF0DC76E;
 					};
 				};
@@ -549,7 +544,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -616,7 +610,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
