@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import { reconcileReceipt, scanReceipt, scanReceiptBatch } from "./receiptOcr.js";
 
 const reading = (items, grandTotal, adjustments = [], hasUnreadableRows = false) =>
@@ -270,4 +270,24 @@ test("hands the photo to the remote scanner when no provider key is in the clien
     throw new Error("client should not call providers");
   });
   assert.deepEqual(result, { ...reading, image: "data:image/png;base64,AA==" });
+});
+
+test("an exhausted Gemini key is retried after the quota cool-down", async () => {
+  const now = mock.method(Date, "now", () => 1_000_000);
+  try {
+    let gemini = 0;
+    const fetchReceipt = async url => {
+      if (!url.includes("googleapis")) return response(reading([line("Tea", 1, 3)], 3));
+      return ++gemini === 1 ? new Response("{}", { status: 429 }) : geminiResponse(reading([line("Tea", 1, 3)], 3));
+    };
+    const keys = { geminiApiKey: "cooldown-key", openRouterApiKey: "fallback" };
+    await scanReceipt(photo, keys, fetchReceipt);
+    await scanReceipt(photo, keys, fetchReceipt);
+    assert.equal(gemini, 1);
+    now.mock.mockImplementation(() => 1_000_000 + 60_001);
+    await scanReceipt(photo, keys, fetchReceipt);
+    assert.equal(gemini, 2);
+  } finally {
+    now.mock.restore();
+  }
 });

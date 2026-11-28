@@ -1,6 +1,7 @@
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
-const exhaustedGeminiKeys = new Set();
+const GEMINI_QUOTA_RETRY_MS = 60_000;
+const exhaustedGeminiKeys = new Map();
 
 const money = (description) => ({ type: ["number", "null"], description });
 function object(properties) {
@@ -63,7 +64,7 @@ Read the image again from scratch. Check each section and column, and look for m
     });
     const body = await response.json().catch(() => null);
     if (gemini && (response.status === 429 || body?.error?.status === "RESOURCE_EXHAUSTED")) {
-      exhaustedGeminiKeys.add(apiKey);
+      exhaustedGeminiKeys.set(apiKey, Date.now() + GEMINI_QUOTA_RETRY_MS);
       throw new RetryableServiceError("The receipt service couldn't scan this photo. Try again or enter items manually.");
     }
     if (gemini && response.status >= 500) {
@@ -171,7 +172,7 @@ export function reconcileReceipt(reading) {
 export async function scanReceipt(image, { geminiApiKey, openRouterApiKey, remote } = {}, fetchReceipt = fetch) {
   if (!geminiApiKey && !openRouterApiKey && remote) return remote(image);
   if (!geminiApiKey && !openRouterApiKey) throw new Error("Receipt scanning is not configured. You can still enter items manually.");
-  let useGemini = geminiApiKey && !exhaustedGeminiKeys.has(geminiApiKey);
+  let useGemini = geminiApiKey && !(exhaustedGeminiKeys.get(geminiApiKey) > Date.now());
   const read = async (retry) => {
     if (useGemini) {
       try {
