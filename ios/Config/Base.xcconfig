@@ -1,0 +1,11 @@
+// Shared build settings. Real values go in Config/Secrets.xcconfig (gitignored);
+// copy Config/Secrets.example.xcconfig to get started.
+KS_BUNDLE_ID = app.kakisplit.ios
+KS_WEB_HOST = kakisplit.vercel.app
+KS_WEB_BASE_URL = https:/$()/$(KS_WEB_HOST)
+KS_SUPABASE_URL =
+KS_SUPABASE_ANON_KEY =
+KS_GOOGLE_IOS_CLIENT_ID =
+KS_GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.unset
+
+#include? "Secrets.xcconfig"

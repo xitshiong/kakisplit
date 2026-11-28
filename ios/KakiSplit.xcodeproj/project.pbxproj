@@ -1,0 +1,733 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A828CC8E8403DF2BB7B9E5E /* KakiSplitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C25958EF61C7EA968B43AD /* KakiSplitApp.swift */; };
+		2437688F52E54C357B78C88E /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD1C957E35D4AA6B24E3C17 /* AppModel.swift */; };
+		2F20A376321BCCAA56D1E659 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65DB4914197B3D94846BE347 /* Models.swift */; };
+		31FAD4CA6B2DAC63F9025129 /* KakiSplitUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43BD00A94BE1F5240B712F4B /* KakiSplitUITests.swift */; };
+		3666741550345FD639953EB9 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C730D2E757FDB765A2B5E5F /* JSONValue.swift */; };
+		3AC47B340D90058681A6D568 /* OFL-DMSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = 90E2F3EC5EAF756675F86AA3 /* OFL-DMSans.txt */; };
+		48F9F2DA3A62212D00E1630C /* BarlowCondensed-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C2EB7902F6039D0297512BBF /* BarlowCondensed-ExtraBold.ttf */; };
+		4AC3D7F222E07D6CF23137B5 /* LocalNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81999DCF2B3D000FC9D3888 /* LocalNotifications.swift */; };
+		4DCD9AE7D358AFDCBA13B391 /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D0674C4721010E3DA17C96 /* Backend.swift */; };
+		5A0DF2A9556317A3E3B2B424 /* MockBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154D671A047085BB27B624AA /* MockBackend.swift */; };
+		5B971EF504B521E9E6B53200 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = EF78B3A22482742E76417CE4 /* Supabase */; };
+		632A086FF825EF7EEE172866 /* SupabaseBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3090AD1C4953A911AA2902FE /* SupabaseBackend.swift */; };
+		66F4D3CD1DCA27CD0D95988A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14337895AA4AF04A1D249FC6 /* RootView.swift */; };
+		6D961099D5ABF785E1192012 /* OFL-DMMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2622832D6191DD7BF91392A2 /* OFL-DMMono.txt */; };
+		7FBBCCF8E9E278AA73C70E3D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4DFBCB1512425EA50A2A7C3 /* Assets.xcassets */; };
+		835CB6326A5701D401CBF51D /* DMSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04C095C6AE2B24CD570872CC /* DMSans.ttf */; };
+		893D710048345D71FF073C38 /* BarlowCondensed-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 29C6A85DD45E381AD4370416 /* BarlowCondensed-Black.ttf */; };
+		8E962A96AF0885E28F635612 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 9DEFFB83A690CA8971834A67 /* GoogleSignIn */; };
+		9EE671E05D17DC94F1A7FB06 /* ImageTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1845BB3E237267FF84318FD3 /* ImageTools.swift */; };
+		A7C83AD58E1CD77E2721904F /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701D6751E046CBBE31629782 /* Haptics.swift */; };
+		B1D8719C69E29FA3B94A9775 /* DMMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6B2A309A8CF0F48A5B64EC3 /* DMMono-Medium.ttf */; };
+		B4169A0A8E8C15646ED2F963 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE584218B303FDBE60F6B8E1 /* Theme.swift */; };
+		B5CD27F6B7514F540BE5061C /* OFL-Barlow.txt in Resources */ = {isa = PBXBuildFile; fileRef = 24479666BDFC0A6975C89224 /* OFL-Barlow.txt */; };
+		BF56BF70A6967C325F669262 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D8884B0AC3772970C6E4FF /* AuthService.swift */; };
+		CC6B022DD1791B7A827C1C70 /* PaymentLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD19F766D62CA04148B63DC /* PaymentLogic.swift */; };
+		CD4164E729094076CD4DED69 /* SplitMoneyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCFD2803E6B387CE18874EEF /* SplitMoneyTests.swift */; };
+		E079EDAD3FAD936A87B2380B /* HostFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B67981BD685280FA580F9E /* HostFlowView.swift */; };
+		EF6891C647288C51ECF870DA /* DMMono-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2FB739ACBA3D32A8AFB4675C /* DMMono-Regular.ttf */; };
+		F45823EF1652FFC7E2D585B0 /* TableOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7655889DEDB9DC26CA26E397 /* TableOverviewView.swift */; };
+		F7F57F701F1BBAEC90E4C32B /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3FEB5695B9611A2B0EA9CEA /* ProfileView.swift */; };
+		FEB002CFBB17B4EF40DB6C66 /* SplitMoney.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35F1A8DDB0E4538AF3AF4E89 /* SplitMoney.swift */; };
+		FFE09F90E9CCCE5CF856187F /* GuestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CEF5297FE33E49C10593B95 /* GuestView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1CD965DA45EF6BE43AE31D2E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F080686E9046A36065629996 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8A772BCB8633C4D9DF0DC76E;
+			remoteInfo = KakiSplit;
+		};
+		CA91949CA28DCFAE589850CE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F080686E9046A36065629996 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8A772BCB8633C4D9DF0DC76E;
+			remoteInfo = KakiSplit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		04C095C6AE2B24CD570872CC /* DMSans.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DMSans.ttf; sourceTree = "<group>"; };
+		14337895AA4AF04A1D249FC6 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		154D671A047085BB27B624AA /* MockBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockBackend.swift; sourceTree = "<group>"; };
+		1845BB3E237267FF84318FD3 /* ImageTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageTools.swift; sourceTree = "<group>"; };
+		23472208801B35D605CE64B6 /* KakiSplit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KakiSplit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		24479666BDFC0A6975C89224 /* OFL-Barlow.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-Barlow.txt"; sourceTree = "<group>"; };
+		2622832D6191DD7BF91392A2 /* OFL-DMMono.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-DMMono.txt"; sourceTree = "<group>"; };
+		29C6A85DD45E381AD4370416 /* BarlowCondensed-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BarlowCondensed-Black.ttf"; sourceTree = "<group>"; };
+		2FB739ACBA3D32A8AFB4675C /* DMMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "DMMono-Regular.ttf"; sourceTree = "<group>"; };
+		3090AD1C4953A911AA2902FE /* SupabaseBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseBackend.swift; sourceTree = "<group>"; };
+		35F1A8DDB0E4538AF3AF4E89 /* SplitMoney.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitMoney.swift; sourceTree = "<group>"; };
+		38D8884B0AC3772970C6E4FF /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		3CEF5297FE33E49C10593B95 /* GuestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuestView.swift; sourceTree = "<group>"; };
+		3F109C016AB2D7E193295A28 /* KakiSplitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KakiSplitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		43BD00A94BE1F5240B712F4B /* KakiSplitUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakiSplitUITests.swift; sourceTree = "<group>"; };
+		65DB4914197B3D94846BE347 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		6C730D2E757FDB765A2B5E5F /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		701D6751E046CBBE31629782 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		7655889DEDB9DC26CA26E397 /* TableOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableOverviewView.swift; sourceTree = "<group>"; };
+		7CD1C957E35D4AA6B24E3C17 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		850D30170953BE54AAEFA45E /* KakiSplitUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KakiSplitUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		90E2F3EC5EAF756675F86AA3 /* OFL-DMSans.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-DMSans.txt"; sourceTree = "<group>"; };
+		93C25958EF61C7EA968B43AD /* KakiSplitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakiSplitApp.swift; sourceTree = "<group>"; };
+		A3D0674C4721010E3DA17C96 /* Backend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backend.swift; sourceTree = "<group>"; };
+		A4DFBCB1512425EA50A2A7C3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		ACD19F766D62CA04148B63DC /* PaymentLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentLogic.swift; sourceTree = "<group>"; };
+		B159EA4F328784A19FFFE3C6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BCFD2803E6B387CE18874EEF /* SplitMoneyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitMoneyTests.swift; sourceTree = "<group>"; };
+		C2EB7902F6039D0297512BBF /* BarlowCondensed-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BarlowCondensed-ExtraBold.ttf"; sourceTree = "<group>"; };
+		C3FEB5695B9611A2B0EA9CEA /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		C5B67981BD685280FA580F9E /* HostFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostFlowView.swift; sourceTree = "<group>"; };
+		C6B2A309A8CF0F48A5B64EC3 /* DMMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "DMMono-Medium.ttf"; sourceTree = "<group>"; };
+		D81999DCF2B3D000FC9D3888 /* LocalNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNotifications.swift; sourceTree = "<group>"; };
+		E9D150021FF97D125966BC15 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		EFBA14F937C220236E0DCAB3 /* KakiSplit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KakiSplit.entitlements; sourceTree = "<group>"; };
+		FE584218B303FDBE60F6B8E1 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		16480599B7CF02F2AC2AEEB7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B971EF504B521E9E6B53200 /* Supabase in Frameworks */,
+				8E962A96AF0885E28F635612 /* GoogleSignIn in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		038CBB414816FBB4C26E861E /* KakiSplitUITests */ = {
+			isa = PBXGroup;
+			children = (
+				43BD00A94BE1F5240B712F4B /* KakiSplitUITests.swift */,
+			);
+			path = KakiSplitUITests;
+			sourceTree = "<group>";
+		};
+		374B88AFF7C51E99818A2E78 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7CD1C957E35D4AA6B24E3C17 /* AppModel.swift */,
+				38D8884B0AC3772970C6E4FF /* AuthService.swift */,
+				701D6751E046CBBE31629782 /* Haptics.swift */,
+				93C25958EF61C7EA968B43AD /* KakiSplitApp.swift */,
+				D81999DCF2B3D000FC9D3888 /* LocalNotifications.swift */,
+				FE584218B303FDBE60F6B8E1 /* Theme.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		73DB854D714AC8488209330A /* KakiSplit */ = {
+			isa = PBXGroup;
+			children = (
+				B159EA4F328784A19FFFE3C6 /* Info.plist */,
+				EFBA14F937C220236E0DCAB3 /* KakiSplit.entitlements */,
+				374B88AFF7C51E99818A2E78 /* App */,
+				80DF2992FC7505245E952F57 /* Backend */,
+				CC2778A11B443306342015ED /* Core */,
+				C0CAB8C1855D27EC179A8390 /* Resources */,
+				8B01B7B4E1DBB60C183E5CC3 /* Views */,
+			);
+			path = KakiSplit;
+			sourceTree = "<group>";
+		};
+		80DF2992FC7505245E952F57 /* Backend */ = {
+			isa = PBXGroup;
+			children = (
+				A3D0674C4721010E3DA17C96 /* Backend.swift */,
+				154D671A047085BB27B624AA /* MockBackend.swift */,
+				3090AD1C4953A911AA2902FE /* SupabaseBackend.swift */,
+			);
+			path = Backend;
+			sourceTree = "<group>";
+		};
+		848A2E528B3683E4F57A8674 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E9D150021FF97D125966BC15 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		8B01B7B4E1DBB60C183E5CC3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3CEF5297FE33E49C10593B95 /* GuestView.swift */,
+				C5B67981BD685280FA580F9E /* HostFlowView.swift */,
+				C3FEB5695B9611A2B0EA9CEA /* ProfileView.swift */,
+				14337895AA4AF04A1D249FC6 /* RootView.swift */,
+				7655889DEDB9DC26CA26E397 /* TableOverviewView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C0CAB8C1855D27EC179A8390 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A4DFBCB1512425EA50A2A7C3 /* Assets.xcassets */,
+				FEB7272988C47CA25E36C8B6 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CC2778A11B443306342015ED /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				1845BB3E237267FF84318FD3 /* ImageTools.swift */,
+				6C730D2E757FDB765A2B5E5F /* JSONValue.swift */,
+				65DB4914197B3D94846BE347 /* Models.swift */,
+				ACD19F766D62CA04148B63DC /* PaymentLogic.swift */,
+				35F1A8DDB0E4538AF3AF4E89 /* SplitMoney.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		CFAC4271F36714BA336DDE5C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				23472208801B35D605CE64B6 /* KakiSplit.app */,
+				3F109C016AB2D7E193295A28 /* KakiSplitTests.xctest */,
+				850D30170953BE54AAEFA45E /* KakiSplitUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DD14A6A34530FC02B93EEF3F = {
+			isa = PBXGroup;
+			children = (
+				848A2E528B3683E4F57A8674 /* Config */,
+				73DB854D714AC8488209330A /* KakiSplit */,
+				FCEA970191009429E0CDCB47 /* KakiSplitTests */,
+				038CBB414816FBB4C26E861E /* KakiSplitUITests */,
+				CFAC4271F36714BA336DDE5C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FCEA970191009429E0CDCB47 /* KakiSplitTests */ = {
+			isa = PBXGroup;
+			children = (
+				BCFD2803E6B387CE18874EEF /* SplitMoneyTests.swift */,
+			);
+			path = KakiSplitTests;
+			sourceTree = "<group>";
+		};
+		FEB7272988C47CA25E36C8B6 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				29C6A85DD45E381AD4370416 /* BarlowCondensed-Black.ttf */,
+				C2EB7902F6039D0297512BBF /* BarlowCondensed-ExtraBold.ttf */,
+				C6B2A309A8CF0F48A5B64EC3 /* DMMono-Medium.ttf */,
+				2FB739ACBA3D32A8AFB4675C /* DMMono-Regular.ttf */,
+				04C095C6AE2B24CD570872CC /* DMSans.ttf */,
+				24479666BDFC0A6975C89224 /* OFL-Barlow.txt */,
+				2622832D6191DD7BF91392A2 /* OFL-DMMono.txt */,
+				90E2F3EC5EAF756675F86AA3 /* OFL-DMSans.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6E1E8928DB2CE0FA3A8E3AFF /* KakiSplitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3F14522803620DC5AC0865D2 /* Build configuration list for PBXNativeTarget "KakiSplitTests" */;
+			buildPhases = (
+				B789460F52A21E3FED2E4214 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				90ED04BFDBEAA13446C5A16E /* PBXTargetDependency */,
+			);
+			name = KakiSplitTests;
+			packageProductDependencies = (
+			);
+			productName = KakiSplitTests;
+			productReference = 3F109C016AB2D7E193295A28 /* KakiSplitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8A772BCB8633C4D9DF0DC76E /* KakiSplit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ECAA92C7DA2BAF2BAD9A92E6 /* Build configuration list for PBXNativeTarget "KakiSplit" */;
+			buildPhases = (
+				91071D092E236B22E07E48C6 /* Sources */,
+				C1A939B4704AC4F4894795C8 /* Resources */,
+				16480599B7CF02F2AC2AEEB7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KakiSplit;
+			packageProductDependencies = (
+				EF78B3A22482742E76417CE4 /* Supabase */,
+				9DEFFB83A690CA8971834A67 /* GoogleSignIn */,
+			);
+			productName = KakiSplit;
+			productReference = 23472208801B35D605CE64B6 /* KakiSplit.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C5928AED92357F4DE83DB026 /* KakiSplitUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 392A01BD3A2C7CA39A8C3BE6 /* Build configuration list for PBXNativeTarget "KakiSplitUITests" */;
+			buildPhases = (
+				CD9B7BCEBF1FAD66963DC242 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				91DDD6E0F202E6AB5EA40D9D /* PBXTargetDependency */,
+			);
+			name = KakiSplitUITests;
+			packageProductDependencies = (
+			);
+			productName = KakiSplitUITests;
+			productReference = 850D30170953BE54AAEFA45E /* KakiSplitUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F080686E9046A36065629996 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6E1E8928DB2CE0FA3A8E3AFF = {
+						DevelopmentTeam = "";
+					};
+					8A772BCB8633C4D9DF0DC76E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					C5928AED92357F4DE83DB026 = {
+						DevelopmentTeam = "";
+						TestTargetID = 8A772BCB8633C4D9DF0DC76E;
+					};
+				};
+			};
+			buildConfigurationList = 80DBAAA6F217A5CD27557397 /* Build configuration list for PBXProject "KakiSplit" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DD14A6A34530FC02B93EEF3F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ADFE7A365C8E92D978C29C40 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				56CF1A6CC919F0B66F1FF353 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CFAC4271F36714BA336DDE5C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8A772BCB8633C4D9DF0DC76E /* KakiSplit */,
+				6E1E8928DB2CE0FA3A8E3AFF /* KakiSplitTests */,
+				C5928AED92357F4DE83DB026 /* KakiSplitUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C1A939B4704AC4F4894795C8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7FBBCCF8E9E278AA73C70E3D /* Assets.xcassets in Resources */,
+				893D710048345D71FF073C38 /* BarlowCondensed-Black.ttf in Resources */,
+				48F9F2DA3A62212D00E1630C /* BarlowCondensed-ExtraBold.ttf in Resources */,
+				B1D8719C69E29FA3B94A9775 /* DMMono-Medium.ttf in Resources */,
+				EF6891C647288C51ECF870DA /* DMMono-Regular.ttf in Resources */,
+				835CB6326A5701D401CBF51D /* DMSans.ttf in Resources */,
+				B5CD27F6B7514F540BE5061C /* OFL-Barlow.txt in Resources */,
+				6D961099D5ABF785E1192012 /* OFL-DMMono.txt in Resources */,
+				3AC47B340D90058681A6D568 /* OFL-DMSans.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		91071D092E236B22E07E48C6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2437688F52E54C357B78C88E /* AppModel.swift in Sources */,
+				BF56BF70A6967C325F669262 /* AuthService.swift in Sources */,
+				4DCD9AE7D358AFDCBA13B391 /* Backend.swift in Sources */,
+				FFE09F90E9CCCE5CF856187F /* GuestView.swift in Sources */,
+				A7C83AD58E1CD77E2721904F /* Haptics.swift in Sources */,
+				E079EDAD3FAD936A87B2380B /* HostFlowView.swift in Sources */,
+				9EE671E05D17DC94F1A7FB06 /* ImageTools.swift in Sources */,
+				3666741550345FD639953EB9 /* JSONValue.swift in Sources */,
+				0A828CC8E8403DF2BB7B9E5E /* KakiSplitApp.swift in Sources */,
+				4AC3D7F222E07D6CF23137B5 /* LocalNotifications.swift in Sources */,
+				5A0DF2A9556317A3E3B2B424 /* MockBackend.swift in Sources */,
+				2F20A376321BCCAA56D1E659 /* Models.swift in Sources */,
+				CC6B022DD1791B7A827C1C70 /* PaymentLogic.swift in Sources */,
+				F7F57F701F1BBAEC90E4C32B /* ProfileView.swift in Sources */,
+				66F4D3CD1DCA27CD0D95988A /* RootView.swift in Sources */,
+				FEB002CFBB17B4EF40DB6C66 /* SplitMoney.swift in Sources */,
+				632A086FF825EF7EEE172866 /* SupabaseBackend.swift in Sources */,
+				F45823EF1652FFC7E2D585B0 /* TableOverviewView.swift in Sources */,
+				B4169A0A8E8C15646ED2F963 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B789460F52A21E3FED2E4214 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CD4164E729094076CD4DED69 /* SplitMoneyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CD9B7BCEBF1FAD66963DC242 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				31FAD4CA6B2DAC63F9025129 /* KakiSplitUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		90ED04BFDBEAA13446C5A16E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8A772BCB8633C4D9DF0DC76E /* KakiSplit */;
+			targetProxy = 1CD965DA45EF6BE43AE31D2E /* PBXContainerItemProxy */;
+		};
+		91DDD6E0F202E6AB5EA40D9D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8A772BCB8633C4D9DF0DC76E /* KakiSplit */;
+			targetProxy = CA91949CA28DCFAE589850CE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02471CE89A896015A902DE4C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KakiSplit/KakiSplit.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = KakiSplit/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KS_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1D2971442510CD96B94FCF5F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kakisplit.KakiSplitTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KakiSplit.app/KakiSplit";
+			};
+			name = Debug;
+		};
+		34CA895BBF7EABAC10B0F75F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kakisplit.KakiSplitTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/KakiSplit.app/KakiSplit";
+			};
+			name = Release;
+		};
+		692D0A75D9DD72CB42C6C0CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kakisplit.KakiSplitUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KakiSplit;
+			};
+			name = Debug;
+		};
+		7B71544DCE8E1FCA941FE592 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KakiSplit/KakiSplit.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = KakiSplit/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(KS_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AADFD005945CB5D9E7E82710 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E9D150021FF97D125966BC15 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B5DA79E760B77AE7993CEAD4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E9D150021FF97D125966BC15 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F9615CC7A0FE5E85E5EF75EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.kakisplit.KakiSplitUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KakiSplit;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		392A01BD3A2C7CA39A8C3BE6 /* Build configuration list for PBXNativeTarget "KakiSplitUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				692D0A75D9DD72CB42C6C0CD /* Debug */,
+				F9615CC7A0FE5E85E5EF75EA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3F14522803620DC5AC0865D2 /* Build configuration list for PBXNativeTarget "KakiSplitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D2971442510CD96B94FCF5F /* Debug */,
+				34CA895BBF7EABAC10B0F75F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		80DBAAA6F217A5CD27557397 /* Build configuration list for PBXProject "KakiSplit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AADFD005945CB5D9E7E82710 /* Debug */,
+				B5DA79E760B77AE7993CEAD4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ECAA92C7DA2BAF2BAD9A92E6 /* Build configuration list for PBXNativeTarget "KakiSplit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02471CE89A896015A902DE4C /* Debug */,
+				7B71544DCE8E1FCA941FE592 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		56CF1A6CC919F0B66F1FF353 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.20.0;
+			};
+		};
+		ADFE7A365C8E92D978C29C40 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9DEFFB83A690CA8971834A67 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ADFE7A365C8E92D978C29C40 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		EF78B3A22482742E76417CE4 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 56CF1A6CC919F0B66F1FF353 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F080686E9046A36065629996 /* Project object */;
+}

@@ -168,7 +168,8 @@ export function reconcileReceipt(reading) {
   };
 }
 
-export async function scanReceipt(image, { geminiApiKey, openRouterApiKey } = {}, fetchReceipt = fetch) {
+export async function scanReceipt(image, { geminiApiKey, openRouterApiKey, remote } = {}, fetchReceipt = fetch) {
+  if (!geminiApiKey && !openRouterApiKey && remote) return remote(image);
   if (!geminiApiKey && !openRouterApiKey) throw new Error("Receipt scanning is not configured. You can still enter items manually.");
   let useGemini = geminiApiKey && !exhaustedGeminiKeys.has(geminiApiKey);
   const read = async (retry) => {

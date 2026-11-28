@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["APPLE_TEAM_ID.app.kakisplit.ios"],
+        "components": [
+          { "/": "/app", "?": { "table": "????" }, "comment": "Guest table links open the iOS app" },
+          { "/": "/app/", "?": { "table": "????" } }
+        ]
+      }
+    ]
+  },
+  "webcredentials": { "apps": ["APPLE_TEAM_ID.app.kakisplit.ios"] }
+}

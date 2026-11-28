@@ -1844,6 +1844,14 @@ async function prepareReceiptImage(file) {
   }
 }
 
+async function scanReceiptRemote(image) {
+  const { data, error } = await supabase.functions.invoke("scan-receipt", { body: { image } });
+  if (data?.items) return data;
+  let message = data?.error;
+  if (!message && error?.context?.json) message = (await error.context.json().catch(() => null))?.error;
+  throw new Error(message || "The receipt service couldn't scan this photo. Try again or enter items manually.");
+}
+
 async function save(d) {
   const { error } = await supabase.from("sessions").upsert({
     code: d.code,
@@ -2294,10 +2302,7 @@ function HostView({ onHome, currency, user, profile }) {
     setLoading(true);
     setErr("");
     try {
-      const result = await scanReceiptBatch(receipts, image => scanReceipt(image, {
-        geminiApiKey: import.meta.env.VITE_GEMINI_API_KEY,
-        openRouterApiKey: import.meta.env.VITE_OPENROUTER_API_KEY,
-      }));
+      const result = await scanReceiptBatch(receipts, image => scanReceipt(image, { remote: scanReceiptRemote }));
       setItems(prev => [...result.items, ...prev.filter(item => !item.receiptId)]);
       setScanWarnings(result.warnings);
       if (result.items.length) setStep(1);

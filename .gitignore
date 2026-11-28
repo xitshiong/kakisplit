@@ -3,3 +3,7 @@ dist
 .DS_Store
 *.local
 .env
+ios/Config/Secrets.xcconfig
+ios/build/
+ios/DerivedData/
+xcuserdata/

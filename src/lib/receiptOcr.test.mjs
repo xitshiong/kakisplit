@@ -263,3 +263,11 @@ test("a bad receipt doesn't stop later scans or erase previously extracted items
   assert.deepEqual(result.items.map(i => [i.receiptId, i.id, i.price]), [["a", 1, 5], ["c", 2, 5]]);
   assert.deepEqual(result.warnings, [{ receiptId: "b", message: "Please retake the photo." }]);
 });
+
+test("hands the photo to the remote scanner when no provider key is in the client", async () => {
+  const reading = { items: [{ name: "Rice", price: 7 }], warnings: [] };
+  const result = await scanReceipt("data:image/png;base64,AA==", { remote: async image => ({ ...reading, image }) }, () => {
+    throw new Error("client should not call providers");
+  });
+  assert.deepEqual(result, { ...reading, image: "data:image/png;base64,AA==" });
+});

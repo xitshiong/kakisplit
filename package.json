@@ -10,7 +10,8 @@
     "test": "npm run test:unit && npm run test:ui",
     "test:unit": "node --test 'src/**/*.test.mjs'",
     "test:ui": "vitest run",
-    "test:receipt": "node --test src/lib/receipt*.test.mjs"
+    "test:receipt": "node --test src/lib/receipt*.test.mjs",
+    "sync:edge": "cp src/lib/receiptOcr.js supabase/functions/_shared/receiptOcr.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.99.2",

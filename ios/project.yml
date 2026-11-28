@@ -1,0 +1,96 @@
+name: KakiSplit
+options:
+  bundleIdPrefix: app.kakisplit
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.20.0
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: 9.0.0
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+targets:
+  KakiSplit:
+    type: application
+    platform: iOS
+    sources:
+      - KakiSplit
+    info:
+      path: KakiSplit/Info.plist
+      properties:
+        CFBundleDisplayName: KakiSplit
+        UILaunchScreen:
+          UIColorName: Ink
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: KakiSplit uses the camera to snap receipts.
+        NSPhotoLibraryUsageDescription: KakiSplit reads receipts and payment QR codes from your photos.
+        UIAppFonts:
+          - BarlowCondensed-ExtraBold.ttf
+          - BarlowCondensed-Black.ttf
+          - DMSans.ttf
+          - DMMono-Regular.ttf
+          - DMMono-Medium.ttf
+        KSSupabaseURL: $(KS_SUPABASE_URL)
+        KSSupabaseAnonKey: $(KS_SUPABASE_ANON_KEY)
+        KSWebBaseURL: $(KS_WEB_BASE_URL)
+        GIDClientID: $(KS_GOOGLE_IOS_CLIENT_ID)
+        CFBundleURLTypes:
+          - CFBundleURLName: app.kakisplit.table
+            CFBundleURLSchemes: [kakisplit]
+          - CFBundleURLName: google
+            CFBundleURLSchemes: [$(KS_GOOGLE_REVERSED_CLIENT_ID)]
+    entitlements:
+      path: KakiSplit/KakiSplit.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - applinks:$(KS_WEB_HOST)
+        com.apple.developer.applesignin: [Default]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(KS_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: Supabase
+      - package: GoogleSignIn
+  KakiSplitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [KakiSplitTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: KakiSplit
+  KakiSplitUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [KakiSplitUITests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: KakiSplit
+schemes:
+  KakiSplit:
+    build:
+      targets:
+        KakiSplit: all
+        KakiSplitTests: [test]
+        KakiSplitUITests: [test]
+    test:
+      targets: [KakiSplitTests, KakiSplitUITests]
